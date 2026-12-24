@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Checkout — Techora</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="topbar">Free shipping on orders over <b>$100</b> · Order in minutes via WhatsApp</div>
+
+<header class="header">
+  <div class="container">
+    <a href="index.html" class="logo"><span class="logo-mark">T</span>Techora</a>
+
+    <nav class="nav" id="nav">
+      <a href="index.html">Home</a>
+      <a href="products.html">Shop</a>
+      <a href="products.html?category=watches">Watches</a>
+      <a href="products.html?category=audio">Audio</a>
+      <a href="checkout.html" class="active">Checkout</a>
+    </nav>
+
+    <div class="header-actions">
+      <a href="products.html" class="icon-btn" aria-label="Search products"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></a>
+      <a href="checkout.html" class="icon-btn" aria-label="Open cart">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        <span class="cart-badge" id="cartBadge" hidden>0</span>
+      </a>
+      <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open menu"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="container">
+
+    <div class="page-title">
+      <h1>Checkout</h1>
+      <p>Review your cart, add your details and send the order on WhatsApp.</p>
+    </div>
+
+    <div class="checkout-layout">
+
+      <div>
+        <!-- cart items are drawn here by main.js -->
+        <div class="panel">
+          <h3>Your cart</h3>
+          <div id="cartList"></div>
+        </div>
+
+        <!-- delivery form -->
+        <div class="panel">
+          <h3>Delivery details</h3>
+          <form id="orderForm">
+            <div class="form-grid">
+              <div class="field">
+                <label for="fName">Full name</label>
+                <input id="fName" type="text" placeholder="Your name" required>
+              </div>
+              <div class="field">
+                <label for="fPhone">Phone number</label>
+                <input id="fPhone" type="tel" placeholder="+1 555 123 4567" pattern="[0-9+\s\-]{7,18}" title="Enter a valid phone number" required>
+              </div>
+              <div class="field">
+                <label for="fCity">City</label>
+                <input id="fCity" type="text" placeholder="Your city" required>
+              </div>
+              <div class="field">
+                <label for="fAddress">Address</label>
+                <input id="fAddress" type="text" placeholder="Street, building, apartment" required>
+              </div>
+              <div class="field full">
+                <label for="fNotes">Notes (optional)</label>
+                <textarea id="fNotes" placeholder="Anything we should know about your order?"></textarea>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- order summary -->
+      <aside class="summary">
+        <h3>Order summary</h3>
+        <div class="sum-row"><span>Subtotal</span><b id="subtotal">$0.00</b></div>
+        <div class="sum-row"><span>Shipping</span><b id="shipping">$0.00</b></div>
+        <div class="progress"><div id="progressBar"></div></div>
+        <p class="ship-note" id="shipNote"></p>
+        <div class="sum-total"><span>Total</span><strong id="total">$0.00</strong></div>
+        <button class="btn btn-wa btn-lg btn-block" id="placeOrder" type="submit" form="orderForm">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg> Send order on WhatsApp
+        </button>
+        <p class="secure">This is a demo. No payment is taken on this page.</p>
+      </aside>
+
+    </div>
+  </div>
+</main>
+
+<!-- success window -->
+<div class="modal" id="successModal" hidden>
+  <div class="modal-box">
+    <div class="check"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></div>
+    <h2>Order ready!</h2>
+    <p>WhatsApp opened with your order details. Just press send there and we'll confirm shortly.</p>
+    <a class="btn btn-light" id="waAgain" href="#" target="_blank" rel="noopener">Open WhatsApp again</a>
+    <a class="btn btn-dark" href="products.html">Continue shopping</a>
+  </div>
+</div>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a href="index.html" class="logo"><span class="logo-mark">T</span>Techora</a>
+        <p>Smart gadgets for everyday life. A demo store built with plain HTML, CSS and a little JavaScript.</p>
+      </div>
+      <div>
+        <h4>Shop</h4>
+        <ul>
+          <li><a href="products.html?category=watches">Watches</a></li>
+          <li><a href="products.html?category=audio">Audio</a></li>
+          <li><a href="products.html?category=phones">Phones</a></li>
+          <li><a href="products.html?category=accessories">Accessories</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Pages</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="products.html">All products</a></li>
+          <li><a href="checkout.html">Checkout</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Support</h4>
+        <ul>
+          <li>Shipping</li>
+          <li>Returns</li>
+          <li>FAQ</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Techora. Student project, not a real store.</span>
+      <span>Photos from Unsplash</span>
+    </div>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>
